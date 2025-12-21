@@ -42,6 +42,8 @@
 #include <cerrno>
 #include "timestamp.h"
 
+#define SOCKET_ERROR (-1)
+
 using namespace std;
 
 basic_socket::basic_socket():mtu(0),port(0),handle(INVALID_SOCKET)
