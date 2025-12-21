@@ -33,7 +33,7 @@ public:
 
   TDMStreamMux();
   TDMStreamMux(const TDMStreamMux&);
-  TDMStreamMux& operator=(const TDMStreamMux&);
+  // TDMStreamMux& operator=(const TDMStreamMux&);
   virtual ~TDMStreamMux();
   void ReConfigure(const Stream&);
   void NextFrame(std::vector<uint8_t>&);
