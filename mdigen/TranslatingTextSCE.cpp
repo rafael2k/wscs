@@ -277,10 +277,18 @@ void CTranslatingTextSCE::map_tz(time_t time, time_t offset, map<string,string> 
         ampm = "am";
         h = h24;
     }
+    char ha,hb;
+    if (h > 10) {
+        ha = h - 10 + '0';
+        hb = '1';
+    } else {
+        ha = h + '0';
+        hb = ' ';
+    }
     if(bdt.tm_min==0)
-        sprintf(bad, " %d%s", h, ampm);
+        sprintf(bad, " %c%c%s", ha, hb, ampm);
     else
-        sprintf(bad, " %d.%02u%s", h, m, ampm);
+        sprintf(bad, " %c%c.%02u%s", ha, hb, m, ampm);
     t -= offset;
     a = gmtime(&t);
     if(a)
@@ -290,9 +298,9 @@ void CTranslatingTextSCE::map_tz(time_t time, time_t offset, map<string,string> 
     /* cope with duffers who put 16:30pm */
     if(h24>12) {
         if(bdt.tm_min==0)
-            sprintf(bad, " %d%s", h24, ampm);
+            sprintf(bad, " %c%c%s", ha, hb, ampm);
         else
-            sprintf(bad, " %d.%02u%s", h24, m, ampm);
+            sprintf(bad, " %c%c.%02u%s", ha, hb, m, ampm);
         times[bad]=good;
     }
 }
