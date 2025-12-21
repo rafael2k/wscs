@@ -29,6 +29,21 @@
 #include <fam.h>
 
 using namespace std;
+/*
+MonitoredFile::MonitoredFile(const string& file)
+{
+    fc = new FAMConnection();
+    if(FAMOpen(&fc)==0)
+    {
+        FAMRequest fr;
+        if(FAMMonitorFile(reinterpret_cast<FAMConnection*>(fc), file.c_str(), &fr, NULL))
+            cerr << "can't monitor " << file << endl;
+        else
+            cout << "FAM Monitoring " << file << endl;
+    } else {
+        cerr << "can't connect to file alteration monitor " << endl;
+    }
+}
 
 MonitoredFile::wait()
 {
@@ -155,7 +170,7 @@ bool MonitoredFile::changed()
     }
     return false;
 }
-
+*/
 size_t MonitoredFile::read(void* buf, size_t bytes)
 {
     return ::read(fd, buf, bytes);
