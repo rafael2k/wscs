@@ -143,24 +143,13 @@ int main(int argc, char **argv)
         cerr << "error assigning signal handler" << endl;
         exit(1);
     }
-    FAMConnection fc;
-    if(FAMOpen(&fc)==0)
+    if(cfg[0][0]!='/')
     {
-        FAMRequest fr;
-        if(cfg[0][0]!='/')
-        {
-            string path = getenv("PWD");
-            cerr << path << endl;
-            cfg[0] = path + "/" + cfg[0];
-        }
-        if(FAMMonitorFile(&fc, cfg[0].c_str(), &fr, NULL))
-            cerr << "can't monitor " << cfg[0] << endl;
-        else
-            cout << "FAM Monitoring " << cfg[0] << endl;
-    } else {
-        cerr << "can't connect to file alteration monitor " << endl;
+        string path = getenv("PWD");
+        cerr << path << endl;
+        cfg[0] = path + "/" + cfg[0];
     }
-
+    MonitoredFile monitored_file(cfg[0]);
     bool ok = true;
     int max_frames = -1;
     int reconf_interval = 32;
