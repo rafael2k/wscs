@@ -35,12 +35,11 @@
 #include <sstream>
 #include "timestamp.h"
 #include <unistd.h>
-#include <stropts.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/tcp.h>
 #include <netdb.h>
-#include <errno.h>
+#include <cerrno>
 
 using namespace std;
 
