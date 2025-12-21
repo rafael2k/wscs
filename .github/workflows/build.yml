@@ -1,0 +1,14 @@
+name: Build
+ 
+ permissions:
+      packages: write
+       
+       on:
+            push:
+                   branches: [ main, Windows-build, Debian-packaging ]
+                      pull_request:
+                             branches: [ main ]
+                              
+                              jobs:
+                                   build-windows:
+                                          runs-on: windows-latest
