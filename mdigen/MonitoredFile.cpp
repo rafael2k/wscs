@@ -26,16 +26,17 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <iostream>
+#include <fam.h>
 
 using namespace std;
 
 bool MonitoredFile::monitor(const string& path)
 {
     this->path = path;
-    if(FAMOpen(&fc)==0)
+    if(FAMOpen(reinterpret_cast<FAMConnection*>(fc))==0)
     {
         FAMRequest fr;
-        if(FAMMonitorFile(&fc, path.c_str(), &fr, NULL)==0)
+        if(FAMMonitorFile(reinterpret_cast<FAMConnection*>(fc), path.c_str(), &fr, NULL)==0)
         {
             cout << "FAM Monitoring " << path << endl;
             return true;
@@ -71,9 +72,9 @@ bool MonitoredFile::open(int mode)
 
 void MonitoredFile::ignore()
 {
-    if(FAMCONNECTION_GETFD(&fc)>0)
+    if(FAMCONNECTION_GETFD(reinterpret_cast<FAMConnection*>(fc))>0)
     {
-        (void)FAMClose(&fc);
+        (void)FAMClose(reinterpret_cast<FAMConnection*>(fc));
     }
 }
 
@@ -88,10 +89,10 @@ void MonitoredFile::close()
 
 bool MonitoredFile::changed()
 {
-    while(FAMPending(&fc))
+    while(FAMPending(reinterpret_cast<FAMConnection*>(fc)))
     {
         FAMEvent fe;
-        FAMNextEvent(&fc, &fe);
+        FAMNextEvent(reinterpret_cast<FAMConnection*>(fc), &fe);
         switch(fe.code)
         {
         case FAMDeleted:
