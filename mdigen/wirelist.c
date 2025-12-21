@@ -13,11 +13,8 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
-#ifndef WIN32
-#include <stropts.h>
 #include <sys/types.h>
 #include <sys/socket.h>
-#endif
 #include "wirelist.h"
 #include "platform.h"
 
@@ -180,15 +177,6 @@ int encode_string_ints(SOCKET s, const char *sval, int argc, const int *argv)
         return -1;
     return encode_ints(s, argc, argv);
 }
-
-/*
-int encode_dict(SOCKET s, data) {
-        write_netstring(writefn, "d%d" % (len(data), ));
-        for key, value in data.items() {
-            encode_data(writefn, key);
-            encode_data(writefn, value);
-}
-*/
 
 NDAT* decode_data(SOCKET s)
 {
