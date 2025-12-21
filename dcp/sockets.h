@@ -27,6 +27,7 @@
 
 #include <map>
 #include <vector>
+#include <string>
 #include <pcap.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
