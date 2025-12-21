@@ -22,15 +22,11 @@
  *
 \******************************************************************************/
 
-#ifndef WIN32
-#include <stropts.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/tcp.h>
 #include <netdb.h>
-#include <errno.h>
-#endif
-
+#include <cerrno>
 #include <cstring>
 #include "Ticker.h"
 #include "wirelist.h"
@@ -50,9 +46,7 @@ CTicker::request_channels (SOCKET s, int services, int *servicelist)
         encode_string_ints (s, "Listen", services, servicelist);
     }
     send (s, "\n", 1, 0);
-#ifndef WIN32
     ioctl (s, I_FLUSH, FLUSHW);
-#endif
 }
 
 void
