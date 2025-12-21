@@ -25,7 +25,7 @@
 #include "PacketStreamMux.h"
 #include <iostream>
 #include <ctime>
-#include <ctimestamp>
+#include <timestamp.h>
 
 using namespace std;
 
