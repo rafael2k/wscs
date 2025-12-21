@@ -1,13 +1,36 @@
 name: Build
  
- permissions:
-    packages: write
- on:
-    push:
-      branches: [ main ]
-    pull_request:
-      branches: [ main ]
+permissions:
+  packages: write
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
                               
- jobs:
-    build:
-      runs-on: ubuntu-latest
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Install dependencies (Ubuntu)
+      if: matrix.os == 'ubuntu-latest'
+      run: |
+        sudo apt update
+        sudo apt install -y zlib1g-dev
+
+    - name: Build
+      run: |
+        make
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: dream-${{ matrix.os }}
+        path: dream
