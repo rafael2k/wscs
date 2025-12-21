@@ -32,6 +32,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
+#define SOCKET_ERROR (-1)
 
 class basic_socket
 {
