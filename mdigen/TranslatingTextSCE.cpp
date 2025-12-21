@@ -23,14 +23,11 @@
 \******************************************************************************/
 
 #include "TranslatingTextSCE.h"
-#ifdef WIN32
-#include <windows.h>
-#endif
 #include <cstdlib>
 #include <cwchar>
-#include <time.h>
+#include <ctime>
 #include <iostream>
-#include <locale.h>
+#include <clocale>
 
 using namespace std;
 
@@ -60,11 +57,7 @@ CTranslatingTextSCE::CTranslatingTextSCE():ServiceComponentEncoder(),Persist(),t
 {
 // initialise things in case there is no private section in the config file
     source_encoding="";
-#ifdef WIN32
-    source_timezone="GMT Standard Time";
-#else
     source_timezone="Europe/London";
-#endif
     destination_timezone="UTC";
     tz_offset = get_tz_offset();
 }
@@ -215,60 +208,6 @@ void CTranslatingTextSCE::PutPrivateParams(xmlTextWriterPtr writer)
     }
 }
 
-//"Display",0x00000002,"(GMT-06:00) Mexico City"
-//"Dlt",0x00000002,"Mexico Daylight Time"
-//"Std",0x00000002,"Mexico Standard Time"
-//"MapID",0x00000002,"-1,85"
-//"Index",0x00010001,30
-//"TZI",0x00030001,
-
-#ifdef WIN32
-const char* CTranslatingTextSCE::tzkey
-    = "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\";
-
-void CTranslatingTextSCE::get_local_time(
-    const string& zone, const FILETIME& from, FILETIME& to
-)
-{
-    HKEY hTz;
-    char key[1024];
-    sprintf(key, "%s%s", tzkey, zone.c_str());
-    TIME_ZONE_INFORMATION t_z_i;
-    LONG r;
-    memset(&t_z_i, 0, sizeof(t_z_i));
-    r = RegOpenKeyEx( HKEY_LOCAL_MACHINE, key, 0, KEY_READ, &hTz);
-    if(r == ERROR_SUCCESS) {
-        DWORD type, len;
-        TZI tzi;
-        memset(&tzi, 0, sizeof(tzi));
-        r=RegQueryValueEx(hTz, "TZI", NULL, &type, (BYTE*)&tzi, &len);
-        if(r==ERROR_SUCCESS) {
-            t_z_i.Bias=tzi.Bias;
-            t_z_i.DaylightBias=tzi.DaylightBias;
-            t_z_i.DaylightDate=tzi.DaylightDate;
-            t_z_i.StandardBias=tzi.StandardBias;
-            t_z_i.StandardDate=tzi.StandardDate;
-            t_z_i.StandardName[0]=0;
-            t_z_i.DaylightName[0]=0;
-        }
-        RegCloseKey(hTz);
-    } else {
-        // we will assume UTC
-        SYSTEMTIME s = {0,0,0,0,0,0,0,0};
-        t_z_i.Bias=0;
-        t_z_i.DaylightBias=0;
-        t_z_i.DaylightDate=s;
-        t_z_i.StandardBias=0;
-        t_z_i.StandardDate=s;
-        t_z_i.StandardName[0]=0;
-        t_z_i.DaylightName[0]=0;
-    }
-    SYSTEMTIME in, out;
-    FileTimeToSystemTime(&from, &in);
-    SystemTimeToTzSpecificLocalTime(&t_z_i, const_cast<LPSYSTEMTIME>(&in), &out);
-    SystemTimeToFileTime(&out, &to);
-}
-#else
 void CTranslatingTextSCE::get_local_time(
     const string& tz, time_t from, time_t& to
 )
@@ -287,19 +226,9 @@ void CTranslatingTextSCE::get_local_time(
         unsetenv("TZ");
     tzset();
 }
-#endif
 
 int CTranslatingTextSCE::get_tz_offset()
 {
-#ifdef WIN32
-    FILETIME now, from, to;
-    GetSystemTimeAsFileTime(&now);
-    get_local_time(source_timezone, now, from);
-    get_local_time(destination_timezone, now, to);
-    uint64_t t = *reinterpret_cast<uint64_t*>(&to);
-    uint64_t f = *reinterpret_cast<uint64_t*>(&from);
-    return static_cast<int>((f-t)/10000000ULL);
-#else
     char *platform_tz;
     time_t t=time(NULL);
     int offset=0;
@@ -325,7 +254,6 @@ int CTranslatingTextSCE::get_tz_offset()
         unsetenv("TZ");
     tzset();
     return offset;
-#endif
 }
 
 void CTranslatingTextSCE::map_tz(time_t time, time_t offset, map<string,string> &times)
