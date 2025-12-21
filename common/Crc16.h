@@ -25,6 +25,7 @@
 #ifndef _CRC16_H
 #define _CRC16_H
 #include <iostream>
+#include <cstdint>
 
 class CCrc16
 {
