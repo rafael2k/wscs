@@ -1,14 +1,13 @@
 name: Build
  
  permissions:
-      packages: write
-       
-       on:
-            push:
-                   branches: [ main, Windows-build, Debian-packaging ]
-                      pull_request:
-                             branches: [ main ]
+    packages: write
+ on:
+    push:
+      branches: [ main ]
+    pull_request:
+      branches: [ main ]
                               
-                              jobs:
-                                   build-windows:
-                                          runs-on: windows-latest
+ jobs:
+    build:
+      runs-on: ubuntu-latest
