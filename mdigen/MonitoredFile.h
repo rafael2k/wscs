@@ -26,7 +26,6 @@
 #define _MONITORED_FILE_H
 
 #include <string>
-#include <fam.h>
 
   /*
    * works just like an old fashioned file, but can be polled for change and
@@ -36,10 +35,7 @@
 class MonitoredFile
 {
 public:
-    MonitoredFile():fd(-1)
-#ifndef WIN32
-    ,fc()
-#endif
+    MonitoredFile():fd(-1),fc()
     {}
 
     bool monitor(const std::string& path);
@@ -55,9 +51,7 @@ public:
 protected:
   int fd;
   std::string path;
-#ifndef WIN32
-  FAMConnection fc;
-#endif
+  void* fc;
 
 };
 
