@@ -35,7 +35,7 @@ TDMStreamMux::TDMStreamMux(const TDMStreamMux& s):StreamMux(s)
 
 TDMStreamMux& TDMStreamMux::operator=(const TDMStreamMux& s)
 {
-    *this = s;
+    *this = StreamMux(s);
     return *this;
 }
 
