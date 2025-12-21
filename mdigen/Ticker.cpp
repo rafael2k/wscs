@@ -46,7 +46,7 @@ CTicker::request_channels (SOCKET s, int services, int *servicelist)
         encode_string_ints (s, "Listen", services, servicelist);
     }
     send (s, "\n", 1, 0);
-    ioctl (s, I_FLUSH, FLUSHW);
+    // ioctl (s, I_FLUSH, FLUSHW);
 }
 
 void
