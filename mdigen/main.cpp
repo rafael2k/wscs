@@ -21,25 +21,18 @@
  * 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
  *
 \******************************************************************************/
-#ifdef WIN32
-# define CONFIG_FILE "mdigen.conf"
-#else
-# define CONFIG_FILE "/etc/drm/mdigen.conf"
-#endif
+#define CONFIG_FILE "/etc/drm/mdigen.conf"
 
 #include <sys/stat.h>
 #include <iostream>
 #include <csignal>
-#ifndef WIN32
-#include <fam.h>
-#endif
+#include <MonitoredFile.h>
 #include "mdigenerator.h"
 #include "sdixml/version.h"
 #include "DcpIn.h"
 
 static bool reconfiguration_requested = false;
 
-#ifndef WIN32
 static void
 signal_handler(int sig, siginfo_t *si, void *unused)
 {
@@ -47,7 +40,6 @@ signal_handler(int sig, siginfo_t *si, void *unused)
     cout.flush();
     reconfiguration_requested = true;
 }
-#endif
 
 extern const char* svn_version();
 
@@ -178,36 +170,7 @@ int main(int argc, char **argv)
         try {
             mdigen.eachframe();
             //cout << "Frame: " << mdigen.transmitted_frames << endl;
-            while(FAMPending(&fc))
-            {
-                FAMEvent fe;
-                FAMNextEvent(&fc, &fe);
-                switch(fe.code)
-                {
-                case FAMDeleted:
-                    break;
-                case FAMChanged:
-                    cout << "file alteration monitor detected config change" << endl;
-                    reconfiguration_requested = true;
-                    break;
-                case FAMCreated:
-                case FAMExists:
-                    break;
-                case FAMEndExist:
-                    cout << "FAM initialised " << fe.filename << endl;
-                    break;
-                case FAMAcknowledge:
-                    cout << "FAM cancel acknowledged " << fe.filename << endl;
-                    break;
-                case FAMStartExecuting:
-                case FAMStopExecuting:
-                case FAMMoved:
-                    cout << "unexpected fam event " << fe.code << " '" << fe.filename << "'" << endl;
-                    break;
-                default:
-                    cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
-                }
-            }
+            monitored_file.wait();
         }
         catch(char const* e) {
             cerr << e << endl;
