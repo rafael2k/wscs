@@ -26,20 +26,21 @@
 
 #include <bytevector.h>
 #include <sys/types.h>
-#include <time.h>
+#include <ctime>
 #include <fcntl.h>
 #include <cstring>
+#include <string>
 #include <cstdlib>
 #include <cctype>
 #include <iostream>
 #include <sstream>
-#include "timestamp.h"
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/tcp.h>
 #include <netdb.h>
 #include <cerrno>
+#include "timestamp.h"
 
 using namespace std;
 
