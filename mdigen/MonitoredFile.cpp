@@ -32,7 +32,6 @@ using namespace std;
 bool MonitoredFile::monitor(const string& path)
 {
     this->path = path;
-#ifndef WIN32
     if(FAMOpen(&fc)==0)
     {
         FAMRequest fr;
@@ -50,7 +49,6 @@ bool MonitoredFile::monitor(const string& path)
     {
         cerr << "can't connect to file alteration monitor " << endl;
     }
-#endif
     return false;
 }
 
@@ -59,7 +57,6 @@ bool MonitoredFile::open(int mode)
     fd = ::open(path.c_str(), mode);
     if(fd>0)
     {
-#ifndef WIN32
         int r = lockf(fd, F_TLOCK, 0);
         if(r<0)
         {
@@ -67,7 +64,6 @@ bool MonitoredFile::open(int mode)
             fd=-1;
             return false;
         }
-#endif
         return true;
     }
     return false;
@@ -75,34 +71,23 @@ bool MonitoredFile::open(int mode)
 
 void MonitoredFile::ignore()
 {
-#ifndef WIN32
     if(FAMCONNECTION_GETFD(&fc)>0)
     {
         (void)FAMClose(&fc);
     }
-#endif
 }
 
 void MonitoredFile::close()
 {
     if(fd>0)
     {
-#ifndef WIN32
         lockf(fd, F_ULOCK, 0);
-#endif
         ::close(fd);
     }
 }
 
 bool MonitoredFile::changed()
 {
-#ifdef WIN32
-    static bool first=true;
-    if(first) {
-        first=false;
-        return true;
-    }
-#else
     while(FAMPending(&fc))
     {
         FAMEvent fe;
@@ -133,7 +118,6 @@ bool MonitoredFile::changed()
             cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
         }
     }
-#endif
     return false;
 }
 
