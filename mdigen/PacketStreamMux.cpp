@@ -23,10 +23,11 @@
 \******************************************************************************/
 
 #include "PacketStreamMux.h"
-using namespace std;
 #include <iostream>
-#include <time.h>
-#include <timestamp.h>
+#include <ctime>
+#include <ctimestamp>
+
+using namespace std;
 
 PacketStreamMux::PacketStreamMux()
     :StreamMux(),last_packet_component(0),dummy_sce(),tokens_per_packet(0)
@@ -45,7 +46,7 @@ PacketStreamMux::PacketStreamMux(const PacketStreamMux& s):
 
 PacketStreamMux& PacketStreamMux::operator=(const PacketStreamMux& s)
 {
-    *this = s;
+    // *this = s;
     last_packet_component = s.last_packet_component;
     dummy_sce = s.dummy_sce;
     for(size_t i=0; i<sce.size(); i++) {
