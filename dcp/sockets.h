@@ -27,10 +27,7 @@
 
 #include <map>
 #include <vector>
-# include <pcap.h>
-typedef int SOCKET;
-# define SOCKET_ERROR (-1)
-# define INVALID_SOCKET (-1)
+#include <pcap.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
@@ -42,7 +39,7 @@ public:
   enum poll_result_t {timeout, data_avail, error };
   int mtu;
   int port;
-  SOCKET handle;
+  int handle;
 
   basic_socket();
   basic_socket(const basic_socket&);
