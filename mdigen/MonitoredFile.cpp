@@ -29,77 +29,77 @@
 // #include <fam.h>
 
 using namespace std;
-/*
+
 MonitoredFile::MonitoredFile(const string& file)
 {
-    fc = new FAMConnection();
-    if(FAMOpen(&fc)==0)
-    {
-        FAMRequest fr;
-        if(FAMMonitorFile(reinterpret_cast<FAMConnection*>(fc), file.c_str(), &fr, NULL))
-            cerr << "can't monitor " << file << endl;
-        else
-            cout << "FAM Monitoring " << file << endl;
-    } else {
-        cerr << "can't connect to file alteration monitor " << endl;
-    }
+    // fc = new FAMConnection();
+    // if(FAMOpen(&fc)==0)
+    // {
+    //     FAMRequest fr;
+    //     if(FAMMonitorFile(reinterpret_cast<FAMConnection*>(fc), file.c_str(), &fr, NULL))
+    //         cerr << "can't monitor " << file << endl;
+    //     else
+    //         cout << "FAM Monitoring " << file << endl;
+    // } else {
+    //     cerr << "can't connect to file alteration monitor " << endl;
+    // }
 }
 
 MonitoredFile::wait()
 {
-    while(FAMPending(reinterpret_cast<FAMConnection*>(fc)))
-    {
-        FAMEvent fe;
-        FAMNextEvent(reinterpret_cast<FAMConnection*>(fc), &fe);
-        switch(fe.code)
-        {
-        case FAMDeleted:
-            break;
-        case FAMChanged:
-            cout << "file alteration monitor detected config change" << endl;
-            reconfiguration_requested = true;
-            break;
-        case FAMCreated:
-        case FAMExists:
-            break;
-        case FAMEndExist:
-            cout << "FAM initialised " << fe.filename << endl;
-            break;
-        case FAMAcknowledge:
-            cout << "FAM cancel acknowledged " << fe.filename << endl;
-            break;
-        case FAMStartExecuting:
-        case FAMStopExecuting:
-        case FAMMoved:
-            cout << "unexpected fam event " << fe.code << " '" << fe.filename << "'" << endl;
-            break;
-        default:
-            cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
-        }
-    }
+    // while(FAMPending(reinterpret_cast<FAMConnection*>(fc)))
+    // {
+    //     FAMEvent fe;
+    //     FAMNextEvent(reinterpret_cast<FAMConnection*>(fc), &fe);
+    //     switch(fe.code)
+    //     {
+    //     case FAMDeleted:
+    //         break;
+    //     case FAMChanged:
+    //         cout << "file alteration monitor detected config change" << endl;
+    //         reconfiguration_requested = true;
+    //         break;
+    //     case FAMCreated:
+    //     case FAMExists:
+    //         break;
+    //     case FAMEndExist:
+    //         cout << "FAM initialised " << fe.filename << endl;
+    //         break;
+    //     case FAMAcknowledge:
+    //         cout << "FAM cancel acknowledged " << fe.filename << endl;
+    //         break;
+    //     case FAMStartExecuting:
+    //     case FAMStopExecuting:
+    //     case FAMMoved:
+    //         cout << "unexpected fam event " << fe.code << " '" << fe.filename << "'" << endl;
+    //         break;
+    //     default:
+    //         cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
+    //     }
+    // }
 }
 
 bool MonitoredFile::monitor(const string& path)
 {
-    this->path = path;
-    if(FAMOpen(reinterpret_cast<FAMConnection*>(fc))==0)
-    {
-        FAMRequest fr;
-        if(FAMMonitorFile(reinterpret_cast<FAMConnection*>(fc), path.c_str(), &fr, NULL)==0)
-        {
-            cout << "FAM Monitoring " << path << endl;
-            return true;
-        }
-        else
-        {
-            cerr << "can't monitor " << path << endl;
-        }
-    }
-    else
-    {
-        cerr << "can't connect to file alteration monitor " << endl;
-    }
-    return false;
+    // this->path = path;
+    // if(FAMOpen(reinterpret_cast<FAMConnection*>(fc))==0)
+    // {
+    //     FAMRequest fr;
+    //     if(FAMMonitorFile(reinterpret_cast<FAMConnection*>(fc), path.c_str(), &fr, NULL)==0)
+    //     {
+    //         cout << "FAM Monitoring " << path << endl;
+    //         return true;
+    //     }
+    //     else
+    //     {
+    //         cerr << "can't monitor " << path << endl;
+    //     }
+    // }
+    // else
+    // {
+    //     cerr << "can't connect to file alteration monitor " << endl;
+    // }
+    // return false;
 }
 
 bool MonitoredFile::open(int mode)
@@ -121,10 +121,10 @@ bool MonitoredFile::open(int mode)
 
 void MonitoredFile::ignore()
 {
-    if(FAMCONNECTION_GETFD(reinterpret_cast<FAMConnection*>(fc))>0)
-    {
-        (void)FAMClose(reinterpret_cast<FAMConnection*>(fc));
-    }
+    // if(FAMCONNECTION_GETFD(reinterpret_cast<FAMConnection*>(fc))>0)
+    // {
+    //     (void)FAMClose(reinterpret_cast<FAMConnection*>(fc));
+    // }
 }
 
 void MonitoredFile::close()
@@ -138,39 +138,39 @@ void MonitoredFile::close()
 
 bool MonitoredFile::changed()
 {
-    while(FAMPending(reinterpret_cast<FAMConnection*>(fc)))
-    {
-        FAMEvent fe;
-        FAMNextEvent(reinterpret_cast<FAMConnection*>(fc), &fe);
-        switch(fe.code)
-        {
-        case FAMDeleted:
-            break;
-        case FAMChanged:
-            return true;
-            break;
-        case FAMCreated:
-        case FAMExists:
-            return true;
-            break;
-        case FAMEndExist:
-            cout << "FAM initialised " << fe.filename << endl;
-            break;
-        case FAMAcknowledge:
-            cout << "FAM cancel acknowledged " << fe.filename << endl;
-            break;
-        case FAMStartExecuting:
-        case FAMStopExecuting:
-        case FAMMoved:
-            cout << "unexpected fam event " << fe.code << " '" << fe.filename << "'" << endl;
-            break;
-        default:
-            cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
-        }
-    }
-    return false;
+    // while(FAMPending(reinterpret_cast<FAMConnection*>(fc)))
+    // {
+    //     FAMEvent fe;
+    //     FAMNextEvent(reinterpret_cast<FAMConnection*>(fc), &fe);
+    //     switch(fe.code)
+    //     {
+    //     case FAMDeleted:
+    //         break;
+    //     case FAMChanged:
+    //         return true;
+    //         break;
+    //     case FAMCreated:
+    //     case FAMExists:
+    //         return true;
+    //         break;
+    //     case FAMEndExist:
+    //         cout << "FAM initialised " << fe.filename << endl;
+    //         break;
+    //     case FAMAcknowledge:
+    //         cout << "FAM cancel acknowledged " << fe.filename << endl;
+    //         break;
+    //     case FAMStartExecuting:
+    //     case FAMStopExecuting:
+    //     case FAMMoved:
+    //         cout << "unexpected fam event " << fe.code << " '" << fe.filename << "'" << endl;
+    //         break;
+    //     default:
+    //         cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
+    //     }
+    // }
+    // return false;
 }
-*/
+
 size_t MonitoredFile::read(void* buf, size_t bytes)
 {
     return ::read(fd, buf, bytes);
