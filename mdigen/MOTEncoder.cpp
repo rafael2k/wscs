@@ -46,14 +46,14 @@ using namespace std;
 MOTEncoder::MOTEncoder(): packet_queue(), in_dir(),
     block_size(0), packet_encoder(), directory(),  dge(), current_object(),
     flags(), in_file(-1),max_queue_depth(100), segment(0), dir_interval(120.0e3),
-    monitored_directories(),fc()
+    monitored_directories() // ,fc()
 {
 }
 
 MOTEncoder::MOTEncoder(const MOTEncoder& o): packet_queue(), in_dir(o.in_dir),
     block_size(o.block_size), packet_encoder(), directory(),  dge(), current_object(),
     flags(o.flags), in_file(-1), max_queue_depth(100), segment(0), dir_interval(30.0e3),
-    monitored_directories(),fc()
+    monitored_directories() // ,fc()
 {
 }
 
@@ -73,7 +73,7 @@ MOTEncoder::~MOTEncoder()
         lockf(in_file, F_ULOCK, 0);
         close(in_file);
     }
-    FAMClose(&fc);
+    // FAMClose(&fc);
 }
 
 /* MOTEncoder state:
@@ -134,15 +134,15 @@ void MOTEncoder::ReConfigure(
     }
     current_object = directory.objects.end();
     last_sent_dir = 0.0;
-    if(FAMOpen(&fc)==0) {
-        FAMRequest fr;
-        if(FAMMonitorDirectory(&fc, in_dir.c_str(), &fr, NULL)==0)
-            monitored_directories[fr.reqnum] = "";
-        else
-            cerr << "can't monitor " << in_dir << endl;
-    } else {
-        cerr << "can't connect to file alteration monitor " << endl;
-    }
+    // if(FAMOpen(&fc)==0) {
+    //     FAMRequest fr;
+    //     if(FAMMonitorDirectory(&fc, in_dir.c_str(), &fr, NULL)==0)
+    //         monitored_directories[fr.reqnum] = "";
+    //     else
+    //         cerr << "can't monitor " << in_dir << endl;
+    // } else {
+    //     cerr << "can't connect to file alteration monitor " << endl;
+    // }
 }
 
 void MOTEncoder::next_packet(vector<uint8_t>& out, size_t max, double stoptime)
