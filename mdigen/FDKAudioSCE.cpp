@@ -48,7 +48,7 @@ void FDKAudioSCE::ReConfigure(const ServiceComponent& config)
         //aacEncClose(&hAacEncoder);
         hAacEncoder = NULL;
     }
-    int ErrorStatus;
+    int ErrorStatus = 0;
     if (ErrorStatus == 0) { //aacEncOpen(&hAacEncoder,0,0)) != AACENC_OK ) {
         fprintf(stderr, "can't open encoder in FDKAudio\n");
         return;
