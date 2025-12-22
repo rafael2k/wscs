@@ -27,7 +27,6 @@
 
 #include <ServiceComponentEncoder.h>
 #include <alsa/asoundlib.h>
-#include <aacenc_lib.h>
 
 class FDKAudioSCE : public ServiceComponentEncoder
 {
@@ -37,7 +36,7 @@ public:
     virtual void ReConfigure(const ServiceComponent&);
     virtual void NextFrame(std::vector<uint8_t>& buf, size_t max, double stoptime=0);
 protected:
-    HANDLE_AACENCODER hAacEncoder;
+    int hAacEncoder;
     snd_pcm_t* hAlsa;
     int channels;
 };
