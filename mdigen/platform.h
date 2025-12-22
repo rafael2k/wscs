@@ -26,7 +26,7 @@
 #define _PLATFORM_H
 
 #ifndef _WIN32
-#include <unistd.h>
+# include <unistd.h>
 #endif
 
 #if _POSIX_TIMERS>0
@@ -47,11 +47,10 @@ typedef unsigned long in_addr_t;
 # define MSG_TRUNC 0
 # define sleep(n) Sleep(1000*n);
 #else
-#include <netinet/in.h>
-#include <arpa/inet.h>
+# include <netinet/in.h>
+# include <arpa/inet.h>
 typedef int SOCKET;
-#define SOCKET_ERROR (-1)
-#define INVALID_SOCKET (-1)
+# define SOCKET_ERROR (-1)
 #endif
 
 #endif // _PLATFORM_H
