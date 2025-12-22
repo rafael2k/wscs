@@ -36,7 +36,7 @@ public:
     virtual void ReConfigure(const ServiceComponent&);
     virtual void NextFrame(std::vector<uint8_t>& buf, size_t max, double stoptime=0);
 protected:
-    int hAacEncoder;
+    void* hAacEncoder;
     snd_pcm_t* hAlsa;
     int channels;
 };
