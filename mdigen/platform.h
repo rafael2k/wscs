@@ -38,7 +38,7 @@ struct timespec
 };
 #endif
 
-#include <cstdint
+#include <cstdint>
 
 #ifdef _WIN32
 # include <winsock2.h>
