@@ -35,12 +35,8 @@
 class MonitoredFile
 {
 public:
-    MonitoredFile():fd(-1),fc()
-    {}
-    MonitoredFile(const std::string& s):fd(-1),fc()
-    {
-      path = s;
-    }
+    MonitoredFile();
+    MonitoredFile(const std::string& s);
 
     bool monitor(const std::string& path);
     void ignore();
