@@ -37,6 +37,10 @@ class MonitoredFile
 public:
     MonitoredFile():fd(-1),fc()
     {}
+    MonitoredFile(const string& s):fd(-1),fc()
+    {
+      path = s;
+    }
 
     bool monitor(const std::string& path);
     void ignore();
@@ -47,6 +51,7 @@ public:
     size_t read(void* buf, size_t bytes);
     size_t write(const void* buf, size_t bytes);
     size_t seek(size_t bytes, int from_where);
+    void wait();
 
 protected:
   int fd;
