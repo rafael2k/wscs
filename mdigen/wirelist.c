@@ -24,7 +24,7 @@ int write_netstring(SOCKET s, const char *data, size_t len)
 {
     if(data) {
         char h[16];
-    	sprint_s(h, 16, "%d:" , len);
+    	snprint(h, 16, "%d:" , len);
         send(s, h, (int)strlen(h), 0);
         send(s, data, (int)strlen(data), 0);
         return send(s, ",", 1, 0);
@@ -96,7 +96,7 @@ int encode_int(SOCKET s, int data)
     int n=1;
     char buf[16];
     write_netstring(s, "i", n);
-    n = sprintf_s(buf, 16, "%d", data);
+    n = snprintf(buf, 16, "%d", data);
     return write_netstring(s, buf, n);
 }
 
@@ -132,7 +132,7 @@ int encode_ints(SOCKET s, int argc, const int *argv)
         }
         return -1;
     }
-    n = sprintf_s(buf, 128, "l%d", argc);
+    n = snprintf(buf, 128, "l%d", argc);
     err=write_netstring(s, buf, n);
     if(err>=0){
         for(i=0; i<argc; i++)
@@ -145,7 +145,7 @@ int encode_strings(SOCKET s, int argc, const char **argv)
 {
     int i, n, err;
     char buf[64];
-    n = sprintf_s(buf, 64, "l%d", argc);
+    n = snprintf(buf, 64, "l%d", argc);
     err=write_netstring(s, buf, n);
     if(err>=0){
         for(i=0; i<argc; i++)
@@ -158,7 +158,7 @@ int encode_string_int(SOCKET s, char *sval, int ival)
 {
     int n;
     char buf[64];
-    n = sprintf_s(buf, 64, "l%d", 2);
+    n = snprintf(buf, 64, "l%d", 2);
     if(write_netstring(s, buf, n)<0)
         return -1;
     if(encode_string(s, sval)<0)
@@ -170,7 +170,7 @@ int encode_string_ints(SOCKET s, const char *sval, int argc, const int *argv)
 {
     int n;
     char buf[64];
-    n = sprintf_s(buf, 64, "l%d", 2);
+    n = snprintf(buf, 64, "l%d", 2);
     if(write_netstring(s, buf, n)<0)
         return -1;
     if(encode_string(s, sval)<0)
@@ -267,6 +267,3 @@ void free_data(NDAT *r)
   }
   free(r);
 }
-
-
-
