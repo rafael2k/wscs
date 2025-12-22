@@ -97,10 +97,10 @@ void MOTEncoder::ReConfigure(
     map<uint8_t,string>& profile_index
 )
 {
-    if(FAMCONNECTION_GETFD(&fc)>0)
-    {
-        (void)FAMClose(&fc);
-    }
+    // if(FAMCONNECTION_GETFD(&fc)>0)
+    // {
+    //     (void)FAMClose(&fc);
+    // }
     monitored_directories.clear();
     encoder_id = encoder_id_param;
     in_dir = in;
@@ -324,11 +324,11 @@ void MOTEncoder::codefileheader(const MotObject & m)
 bool MOTEncoder::scan_input_directory()
 {
     bool changed = false;
-    while(FAMPending(&fc))
+    while(0) // FAMPending(&fc))
     {
-        FAMEvent fe;
-        FAMNextEvent(&fc, &fe);
-        FAMRequest fr;
+        // FAMEvent fe;
+        // FAMNextEvent(&fc, &fe);
+        // FAMRequest fr;
         string& dir = monitored_directories[fe.fr.reqnum];
         struct stat s;
         string f;
@@ -337,6 +337,7 @@ bool MOTEncoder::scan_input_directory()
         else
             f = dir + '/' + fe.filename;
         string p = in_dir + '/' + f;
+        /*
         switch(fe.code)
         {
         case FAMDeleted:
@@ -410,6 +411,7 @@ bool MOTEncoder::scan_input_directory()
         default:
             cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
         }
+        */
     }
     return changed;
 }
