@@ -24,7 +24,7 @@ int write_netstring(SOCKET s, const char *data, size_t len)
 {
     if(data) {
         char h[16];
-    	snprint(h, 16, "%d:" , len);
+    	snprintf(h, 16, "%d:" , len);
         send(s, h, (int)strlen(h), 0);
         send(s, data, (int)strlen(data), 0);
         return send(s, ",", 1, 0);
@@ -267,3 +267,4 @@ void free_data(NDAT *r)
   }
   free(r);
 }
+
