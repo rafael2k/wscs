@@ -51,7 +51,7 @@ public:
     size_t read(void* buf, size_t bytes);
     size_t write(const void* buf, size_t bytes);
     size_t seek(size_t bytes, int from_where);
-    void wait();
+    int wait();
 
 protected:
   int fd;
