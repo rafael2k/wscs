@@ -16,8 +16,7 @@ CXXINCS +=  -I../common
 CXXINCS +=  -I../sdc
 CXXINCS +=  -I../RSLib
 CXXFLAGS = $(CXXINCS) -Werror -Wall -g -std=c++11
-CFLAGS = $(INCS) -Wall -g
-
+CFLAGS = $(INCS) -Wall -g -D__STDC_LIB_EXT1__ -D__STDC_WANT_LIB_EXT1__=1
 .PHONY: all all-before all-after clean clean-custom svn_version.cpp
 
 all: all-before mdigen all-after
