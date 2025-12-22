@@ -25,9 +25,6 @@
 #ifndef _MOT_ENCODE_H
 #define _MOT_ENCODE_H
 
-#ifndef WIN32
-#include <fam.h>
-#endif
 #include <string>
 #include <map>
 #include <queue>
@@ -92,10 +89,8 @@ protected:
   double dir_interval;
   map<int,string> monitored_directories;;
   size_t file_bytes;
-#ifndef WIN32
-  FAMConnection fc;
-  struct DL { DL(const FAMRequest& r, const string&p):fr(r),path(p){} FAMRequest fr; string path;};
-#endif
+  // FAMConnection fc;
+  // struct DL { DL(const FAMRequest& r, const string&p):fr(r),path(p){} FAMRequest fr; string path;};
 
 };
 #endif
