@@ -29,11 +29,11 @@
 
 using namespace std;
 
-MonitoredFile::MonitoredFile(),fc()
+MonitoredFile::MonitoredFile(),fd(-1),fc()
 {
 }
 
-MonitoredFile::MonitoredFile(const string& file),fc()
+MonitoredFile::MonitoredFile(const string& file),fd(-1),fc()
 {
     // fc = new FAMConnection();
     // if(FAMOpen(&fc)==0)
@@ -48,7 +48,7 @@ MonitoredFile::MonitoredFile(const string& file),fc()
     // }
 }
 
-MonitoredFile::wait()
+int MonitoredFile::wait()
 {
     // while(FAMPending(reinterpret_cast<FAMConnection*>(fc)))
     // {
@@ -80,6 +80,7 @@ MonitoredFile::wait()
     //         cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
     //     }
     // }
+    return 0
 }
 
 bool MonitoredFile::monitor(const string& path)
@@ -102,7 +103,7 @@ bool MonitoredFile::monitor(const string& path)
     // {
     //     cerr << "can't connect to file alteration monitor " << endl;
     // }
-    // return false;
+    return false;
 }
 
 bool MonitoredFile::open(int mode)
@@ -171,7 +172,7 @@ bool MonitoredFile::changed()
     //         cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
     //     }
     // }
-    // return false;
+    return false;
 }
 
 size_t MonitoredFile::read(void* buf, size_t bytes)
