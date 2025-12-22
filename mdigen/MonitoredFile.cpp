@@ -29,11 +29,11 @@
 
 using namespace std;
 
-MonitoredFile::MonitoredFile(),fd(-1),fc()
+MonitoredFile::MonitoredFile(): fd(-1),fc()
 {
 }
 
-MonitoredFile::MonitoredFile(const string& file),fd(-1),fc()
+MonitoredFile::MonitoredFile(const string& file): fd(-1),fc()
 {
     // fc = new FAMConnection();
     // if(FAMOpen(&fc)==0)
@@ -80,7 +80,7 @@ int MonitoredFile::wait()
     //         cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
     //     }
     // }
-    return 0
+    return 0;
 }
 
 bool MonitoredFile::monitor(const string& path)
