@@ -26,11 +26,14 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <iostream>
-// #include <fam.h>
 
 using namespace std;
 
-MonitoredFile::MonitoredFile(const string& file)
+MonitoredFile::MonitoredFile(),fc()
+{
+}
+
+MonitoredFile::MonitoredFile(const string& file),fc()
 {
     // fc = new FAMConnection();
     // if(FAMOpen(&fc)==0)
