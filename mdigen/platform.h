@@ -38,8 +38,7 @@ struct timespec
 };
 #endif
 
-#include <cstdint>
-
+#include <cstdint
 
 #ifdef _WIN32
 # include <winsock2.h>
@@ -54,7 +53,5 @@ typedef int SOCKET;
 #define SOCKET_ERROR (-1)
 #define INVALID_SOCKET (-1)
 #endif
-
-#endif // defined(__GOT_SECURE_LIB__) && __GOT_SECURE_LIB__ >= 200402L
 
 #endif // _PLATFORM_H
