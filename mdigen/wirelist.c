@@ -96,7 +96,7 @@ int encode_int(SOCKET s, int data)
     int n=1;
     char buf[16];
     write_netstring(s, "i", n);
-    n = _WSPIAPI_SPRINTF_S_1(buf, 16, "%d", data);
+    n = sprintf_s(buf, 16, "%d", data);
     return write_netstring(s, buf, n);
 }
 
@@ -132,7 +132,7 @@ int encode_ints(SOCKET s, int argc, const int *argv)
         }
         return -1;
     }
-    n = _WSPIAPI_SPRINTF_S_1(buf, 128, "l%d", argc);
+    n = sprintf_s(buf, 128, "l%d", argc);
     err=write_netstring(s, buf, n);
     if(err>=0){
         for(i=0; i<argc; i++)
@@ -145,7 +145,7 @@ int encode_strings(SOCKET s, int argc, const char **argv)
 {
     int i, n, err;
     char buf[64];
-    n = _WSPIAPI_SPRINTF_S_1(buf, 64, "l%d", argc);
+    n = sprintf_s(buf, 64, "l%d", argc);
     err=write_netstring(s, buf, n);
     if(err>=0){
         for(i=0; i<argc; i++)
@@ -158,7 +158,7 @@ int encode_string_int(SOCKET s, char *sval, int ival)
 {
     int n;
     char buf[64];
-    n = _WSPIAPI_SPRINTF_S_1(buf, 64, "l%d", 2);
+    n = sprintf_s(buf, 64, "l%d", 2);
     if(write_netstring(s, buf, n)<0)
         return -1;
     if(encode_string(s, sval)<0)
@@ -267,4 +267,5 @@ void free_data(NDAT *r)
   }
   free(r);
 }
+
 
