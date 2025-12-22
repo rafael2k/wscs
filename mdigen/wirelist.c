@@ -170,7 +170,7 @@ int encode_string_ints(SOCKET s, const char *sval, int argc, const int *argv)
 {
     int n;
     char buf[64];
-    n = _WSPIAPI_SPRINTF_S_1(buf, 64, "l%d", 2);
+    n = sprintf_s(buf, 64, "l%d", 2);
     if(write_netstring(s, buf, n)<0)
         return -1;
     if(encode_string(s, sval)<0)
@@ -267,5 +267,6 @@ void free_data(NDAT *r)
   }
   free(r);
 }
+
 
 
