@@ -45,38 +45,38 @@ void FDKAudioSCE::ReConfigure(const ServiceComponent& config)
         return;
     }
     if(hAacEncoder!=NULL) {
-        aacEncClose(&hAacEncoder);
+        //aacEncClose(&hAacEncoder);
         hAacEncoder = NULL;
     }
     int ErrorStatus;
-    if ( (ErrorStatus = aacEncOpen(&hAacEncoder,0,0)) != AACENC_OK ) {
+    if (ErrorStatus = 0) { //aacEncOpen(&hAacEncoder,0,0)) != AACENC_OK ) {
         fprintf(stderr, "can't open encoder in FDKAudio\n");
         return;
     }
     if(config.audio_mode==0) {
         channels = 1;
         if(config.SBR) {
-            ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 5);
+            // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 5);
         }
         else {
-            ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 2);
+            // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 2);
         }
     }
     else {
         channels = 1;
         if(config.SBR) {
-            ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 29);
+            // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 29);
         }
         else {
-            ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 2);
+            // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_AOT, 2);
         }
     }
-    ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_CHANNELMODE, channels);
-    ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_BITRATE, bitrate);
-    ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_BITRATEMODE, 0);
-    ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_SAMPLERATE, config.audio_sampling_rate);
-    ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_TRANSMUX, 0);
-    ErrorStatus = aacEncEncode(hAacEncoder, NULL, NULL, NULL, NULL);
+    // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_CHANNELMODE, channels);
+    // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_BITRATE, bitrate);
+    // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_BITRATEMODE, 0);
+    // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_SAMPLERATE, config.audio_sampling_rate);
+    // ErrorStatus = aacEncoder_SetParam(hAacEncoder, AACENC_TRANSMUX, 0);
+    // ErrorStatus = aacEncEncode(hAacEncoder, NULL, NULL, NULL, NULL);
 
     int err = snd_pcm_open(&hAlsa, config.source_selector.c_str(), SND_PCM_STREAM_CAPTURE, 0);
     if(err < 0)
