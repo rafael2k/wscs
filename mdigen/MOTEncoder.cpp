@@ -329,14 +329,14 @@ bool MOTEncoder::scan_input_directory()
         // FAMEvent fe;
         // FAMNextEvent(&fc, &fe);
         // FAMRequest fr;
-        string& dir = monitored_directories[fe.fr.reqnum];
-        struct stat s;
-        string f;
-        if(dir=="")
-            f = fe.filename;
-        else
-            f = dir + '/' + fe.filename;
-        string p = in_dir + '/' + f;
+        // string& dir = monitored_directories[fe.fr.reqnum];
+        // struct stat s;
+        // string f;
+        // if(dir=="")
+        //     f = fe.filename;
+        // else
+        //     f = dir + '/' + fe.filename;
+        // string p = in_dir + '/' + f;
         /*
         switch(fe.code)
         {
