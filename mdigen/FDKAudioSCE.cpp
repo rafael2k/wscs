@@ -49,7 +49,7 @@ void FDKAudioSCE::ReConfigure(const ServiceComponent& config)
         hAacEncoder = NULL;
     }
     int ErrorStatus;
-    if (ErrorStatus = 0) { //aacEncOpen(&hAacEncoder,0,0)) != AACENC_OK ) {
+    if (ErrorStatus == 0) { //aacEncOpen(&hAacEncoder,0,0)) != AACENC_OK ) {
         fprintf(stderr, "can't open encoder in FDKAudio\n");
         return;
     }
@@ -107,7 +107,8 @@ void FDKAudioSCE::ReConfigure(const ServiceComponent& config)
 
 void FDKAudioSCE::NextFrame(vector<uint8_t>& buf, size_t max, double)
 {
-    AACENC_BufDesc inBufDesc, outBufDesc;
+    /*
+		AACENC_BufDesc inBufDesc, outBufDesc;
     AACENC_InArgs inargs;
     AACENC_OutArgs outargs;
     void *ibp[1], *obp[1];
@@ -146,5 +147,5 @@ void FDKAudioSCE::NextFrame(vector<uint8_t>& buf, size_t max, double)
         if(buf.size()+outargs.numOutBytes<=max) {
 	    copy(encoded, encoded+outargs.numOutBytes, buf.end());
         }
-    }
+    }*/
 }
