@@ -30,4 +30,4 @@ Build (the library directories first, then `mdigen`):
         LIBS="-L../common -L../dcp -L../sdixml -L../sdc -L../RSLib -L<fork>/lib -lcommon -ldcp -lsdixml -lsdc -lrs -lstdc++ -lxml2 -lm -lrt -lz -lpcap"
 (the Makefile links `-lfdk-xhe-aac -lfdk-aac`; add `-I<fork>/include` for `fdk-xhe-aac/xHEAACEnc.h`)
 
-Tested by decoding the MDI file with `dream --rsiin dump.mdi` (Dream, branch xhe-aac-tx).
+Tested by decoding the MDI file with `dream --rsiin dump.mdi` (https://github.com/rafael2k/dream, `main`) and with `dream --mdiin` (the modulator mode of the same Dream).
