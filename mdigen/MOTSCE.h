@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _MOTDIRSCE_H
+#include <cstdint>
 #define _MOTDIRSCE_H
 
 #include "PacketSCE.h"

@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _SDC_H
+#include <cstdint>
 #define _SDC_H
 
 #include <timestamp.h>

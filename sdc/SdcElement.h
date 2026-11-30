@@ -22,6 +22,7 @@
  *
 \******************************************************************************/
 
+#include <cstdint>
 #include <DrmMuxConfig.h>
 #include "bytevector.h"
 

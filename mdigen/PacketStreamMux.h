@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _PACKETSTREAMMUX_H
+#include <cstdint>
 #define _PACKETSTREAMMUX_H
 
 #include "StreamMux.h"

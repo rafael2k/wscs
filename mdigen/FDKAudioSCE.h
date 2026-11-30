@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _FDKAUDIOSCE_H
+#include <cstdint>
 #define _FDKAUDIOSCE_H
 
 #include <ServiceComponentEncoder.h>

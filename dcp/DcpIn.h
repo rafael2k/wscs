@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _DCPIN_H
+#include <cstdint>
 #define _DCPIN_H
 #include "DcpUtil.h"
 #include "PftIn.h"

@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _DATAGROUPENCODER_H
+#include <cstdint>
 #define _DATAGROUPENCODER_H
 
 #include <bytevector.h>

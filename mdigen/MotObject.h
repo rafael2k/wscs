@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _MOTOBJECT_H
+#include <cstdint>
 #define _MOTOBJECT_H
 
 #include "DataGroupEncoder.h"

@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _FREQUENCYGROUP_H
+#include <cstdint>
 #define _FREQUENCYGROUP_H
 
 #include "persist.h"

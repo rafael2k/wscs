@@ -37,6 +37,7 @@
 \******************************************************************************/
 
 #ifndef REASSEMBLE_H
+#include <cstdint>
 #define REASSEMBLE_H
 
 #include "platform.h"

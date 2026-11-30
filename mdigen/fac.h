@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _FAC_H
+#include <cstdint>
 #define _FAC_H
 
 #include <vector>

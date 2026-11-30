@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _TCPDATASCE_H
+#include <cstdint>
 #define _TCPDATASCE_H
 
 #include <ServiceComponentEncoder.h>

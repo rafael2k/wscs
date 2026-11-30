@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _DRMMUX_H
+#include <cstdint>
 #define _DRMMUX_H
 
 #include <DrmMuxConfig.h>

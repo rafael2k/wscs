@@ -22,6 +22,7 @@
  *
 \******************************************************************************/
 #ifndef _JML_H
+#include <cstdint>
 #define _JML_H
 
 #include <string>

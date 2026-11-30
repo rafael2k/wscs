@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _PACKETFILESCE_H
+#include <cstdint>
 #define _PACKETFILESCE_H
 
 #include <fstream>

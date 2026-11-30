@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _PLATFORM_H
+#include <cstdint>
 #define _PLATFORM_H
 
 #ifndef WIN32

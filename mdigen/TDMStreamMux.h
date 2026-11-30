@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _TDMSTREAMMUX_H
+#include <cstdint>
 #define _TDMSTREAMMUX_H
 
 #include "StreamMux.h"

@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _PACKETSCE_H
+#include <cstdint>
 #define _PACKETSCE_H
 
 #include "packetencoder.h"

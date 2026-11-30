@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _CTAUDIOFILESCE_H
+#include <cstdint>
 #define _CTAUDIOFILESCE_H
 
 #include <fstream>

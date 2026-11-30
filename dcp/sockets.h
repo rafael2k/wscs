@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _SOCKETS_H
+#include <cstdint>
 #define _SOCKETS_H
 
 #include <map>
@@ -32,6 +33,9 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
+#ifndef _WIN32
+typedef int SOCKET;
+#endif
 #define SOCKET_ERROR (-1)
 
 class basic_socket

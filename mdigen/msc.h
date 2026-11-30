@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _MSC_H
+#include <cstdint>
 #define _MSC_H
 
 #include "SDIStream.h"

@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _PFT_H
+#include <cstdint>
 #define _PFT_H
 
 #include <persist.h>

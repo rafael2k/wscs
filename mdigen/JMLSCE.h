@@ -23,6 +23,7 @@
 \******************************************************************************/
 #ifndef _JMLSCE_H
 
+#include <cstdint>
 #include "PacketSCE.h"
 #include "DataGroupEncoder.h"
 #include <fstream>

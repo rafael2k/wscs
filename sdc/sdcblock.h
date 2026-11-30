@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _SDCBLOCK_H
+#include <cstdint>
 #define _SDCBLOCK_H
 
 #include <bytevector.h>

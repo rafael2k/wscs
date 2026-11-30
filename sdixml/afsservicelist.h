@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _AFSSERVICELIST_H
+#include <cstdint>
 #define _AFSSERVICELIST_H
 
 #include "servicegroup.h"

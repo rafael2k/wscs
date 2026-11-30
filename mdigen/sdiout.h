@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _SDI_H
+#include <cstdint>
 #define _SDI_H
 
 #include "ServiceComponentEncoder.h"

@@ -24,6 +24,7 @@
 
 
 #ifndef _PERSIST_H
+#include <cstdint>
 #define _PERSIST_H
 
 

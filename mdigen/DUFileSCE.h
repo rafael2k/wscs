@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _DUFILESCE_H
+#include <cstdint>
 #define _DUFILESCE_H
 
 #include <fstream>

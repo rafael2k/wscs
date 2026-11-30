@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _PFTIN_H
+#include <cstdint>
 #define _PFTIN_H
 
 #include <persist.h>

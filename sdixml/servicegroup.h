@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _SERVICEGROUP_H
+#include <cstdint>
 #define _SERVICEGROUP_H
 
 #include "frequencygroup.h"

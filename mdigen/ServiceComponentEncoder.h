@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _SERVICECOMPONENTENCODER_H
+#include <cstdint>
 #define _SERVICECOMPONENTENCODER_H
 
 #include <ServiceComponent.h>

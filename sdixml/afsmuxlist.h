@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _AFSMUXLIST_H
+#include <cstdint>
 #define _AFSMUXLIST_H
 
 #include "frequencygroup.h"

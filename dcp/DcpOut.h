@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _DCPOUT_H
+#include <cstdint>
 #define _DCPOUT_H
 #include <persist.h>
 #include <libxml/xmlwriter.h>

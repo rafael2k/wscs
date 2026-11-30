@@ -22,6 +22,7 @@
  *
 \******************************************************************************/
 
+#include <cstdint>
 #include <libxml/encoding.h>
 #include "drmmux.h"
 #include "mdiout.h"

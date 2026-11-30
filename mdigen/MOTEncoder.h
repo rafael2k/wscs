@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _MOT_ENCODE_H
+#include <cstdint>
 #define _MOT_ENCODE_H
 
 #include <string>

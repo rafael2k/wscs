@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef AFX_TEXTENCODE_H
+#include <cstdint>
 #define AFX_TEXTENCODE_H
 
 #include <libxml/encoding.h>

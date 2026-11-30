@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _STREAMMUX_H
+#include <cstdint>
 #define _STREAMMUX_H
 
 #include <SDIStream.h>

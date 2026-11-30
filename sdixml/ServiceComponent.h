@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _SERVICE_COMPONENT_H
+#include <cstdint>
 #define _SERVICE_COMPONENT_H
 
 #include "persist.h"

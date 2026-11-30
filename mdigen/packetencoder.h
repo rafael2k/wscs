@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _PACKETENCODER_H
+#include <cstdint>
 #define _PACKETENCODER_H
 
 #include <queue>

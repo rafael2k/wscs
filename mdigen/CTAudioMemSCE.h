@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _CTAUDIOMEMSCE_H
+#include <cstdint>
 #define _CTAUDIOMEMSCE_H
 
 #include <stdio.h>

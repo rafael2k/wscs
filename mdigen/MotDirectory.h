@@ -23,6 +23,7 @@
 \******************************************************************************/
 
 #ifndef _MOTDIRECTORY_H
+#include <cstdint>
 #define _MOTDIRECTORY_H
 
 #include "MotObject.h"
