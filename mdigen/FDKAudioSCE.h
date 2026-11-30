@@ -4,6 +4,16 @@
  *
  * Author(s):  Julian Cable
  *
+ * Live DRM audio encoder service component, using the DRM object types of the
+ * fdk-aac fork (https://github.com/rafael2k/fdk-aac): DRM AAC, HE-AAC (SBR) and
+ * HE-AAC v2 (parametric stereo). The DRM audio super frame (frame borders,
+ * higher protected part, CRCs, lower protected part) is built here.
+ *
+ * source_selector:
+ *    file:<path>      any file libsndfile reads, looped
+ *    alsa:<device>    ALSA capture device, for example alsa:default
+ *    <device>         same as alsa:<device>
+ *
  ******************************************************************************
  *
  * This program is free software; you can redistribute it and/or modify it under
@@ -23,22 +33,50 @@
 \******************************************************************************/
 
 #ifndef _FDKAUDIOSCE_H
-#include <cstdint>
 #define _FDKAUDIOSCE_H
 
 #include <ServiceComponentEncoder.h>
 #include <alsa/asoundlib.h>
+#include <sndfile.h>
+#include <samplerate.h>
+#include <vector>
+#include <string>
 
 class FDKAudioSCE : public ServiceComponentEncoder
 {
 public:
-    FDKAudioSCE():ServiceComponentEncoder(),hAacEncoder(NULL),hAlsa(NULL),channels(0) {}
-    virtual ~FDKAudioSCE() {}
+    FDKAudioSCE();
+    virtual ~FDKAudioSCE();
     virtual void ReConfigure(const ServiceComponent&);
     virtual void NextFrame(std::vector<uint8_t>& buf, size_t max, double stoptime=0);
 protected:
+    void Close();
+    bool OpenEncoder(int bitrate);
+    bool OpenSource();
+    /* read n sample frames (interleaved, srcChannels each) at the source rate */
+    bool ReadSource(std::vector<float>& pcm, size_t frames);
+    /* one 400 ms block of 16 bit samples at the encoder rate, encChannels interleaved */
+    bool GetBlock(std::vector<int16_t>& block);
+    void BuildSuperFrame(std::vector<uint8_t>& out);
+
     void* hAacEncoder;
     snd_pcm_t* hAlsa;
-    int channels;
+    SNDFILE* hFile;
+    SRC_STATE* hSrc;
+    bool misconfigured;
+    bool isFile;
+    int srcRate;        /* sample rate of the source */
+    int srcChannels;    /* channels delivered by the source */
+    int encChannels;    /* channels fed to the encoder */
+    int encRate;        /* encoder input rate (core rate, doubled for SBR) */
+    int aot;
+    int frameLength;    /* samples per channel in an encoder frame */
+    int numFrames;      /* audio frames per 400 ms super frame */
+    int headerBytes;
+    int payloadBytes;   /* bytes for frames, excluding header and CRCs */
+    int higherBytes;    /* bytes of each frame in the higher protected part */
+    std::vector<uint8_t> encOut;
+    std::vector<float> resampled;
+    size_t resampledPos;
 };
 #endif

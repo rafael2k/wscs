@@ -8,7 +8,7 @@ OBJ = svn_version.o mdigenerator.o TextEncode.o TextFileSCE.o PacketSCE.o Transl
 
 LIVEOBJ  = FDKAudioSCE.o CTAudioFileSCE.o TimedTextSCE.o TcpDataSCE.o sndfileinput.o oss.o alsa.o udpTextSCE.o MOTSCE.o MotObject.o MOTEncoder.o MotDirectory.o
 LIBS +=  -L../common -L../dcp -L../sdixml -L../sdc -L../RSLib/  -lcommon -ldcp -lsdixml -lsdc -lrs -lstdc++ -lxml2 -lm -lrt -lz -lpcap
-LIVELIBS =  -lasound -lsndfile -lfdk-aac
+LIVELIBS =  -lasound -lsndfile -lsamplerate -lfdk-aac
 CXXINCS =  -I/usr/local/include/fdk-aac -I/usr/include/libxml2 -I.
 CXXINCS +=  -I../sdixml
 CXXINCS +=  -I../dcp
