@@ -39,3 +39,10 @@
 
 # debug information files
 *.dwo
+
+# build output
+mdigen/mdigen
+dcp/dcpjoin
+dcp/test
+sdixml/test
+sdixml/version.cpp
