@@ -76,7 +76,7 @@ public: // audio SCEs
     void AudioclearConfig();
     bool AudioValidate(std::string& message);
     
-    enum eAudio {AUDIO_CODING_AAC, AUDIO_CODING_CELP, AUDIO_CODING_HVXC, UNDEFINED=-1};
+    enum eAudio {AUDIO_CODING_AAC, AUDIO_CODING_CELP, AUDIO_CODING_HVXC, AUDIO_CODING_XHE_AAC, UNDEFINED=-1};
     int audio_coding;
     int SBR;
     int audio_mode;
@@ -84,6 +84,7 @@ public: // audio SCEs
     int crc;
     int hvxc_rate;
     int coder_field;
+    std::vector<uint8_t> audio_config; // xHE-AAC: xHEAACStaticConfig() for the SDC audio entity (filled in by the encoder)
 
 public: // text SCEs
 

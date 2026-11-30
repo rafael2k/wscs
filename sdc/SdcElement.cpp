@@ -342,15 +342,23 @@ void SdcElement::Type9(
 {
     type=9;
     out.clear();
-    out.put(2, 7);
+    const bool xhe = c.audio_coding == ServiceComponent::AUDIO_CODING_XHE_AAC;
+    // xHE-AAC: the audio entity is followed by xHEAACStaticConfig()
+    out.put(2 + (xhe ? c.audio_config.size() : 0), 7);
     out.put(next?1:0, 1); // version flag = reconfiguration
     out.put(type, 4);
     out.put(short_id, 2);
     out.put(stream, 2);
     out.put(c.audio_coding, 2);
-    out.put(c.SBR?1:0, 1);
+    out.put((c.SBR && !xhe)?1:0, 1);
     out.put(c.audio_mode, 2);
     switch(c.audio_sampling_rate) {
+    case 24000:
+        out.put(xhe ? 4 : 3, 3);
+        break;
+    case 48000:
+        out.put(xhe ? 7 : 5, 3);
+        break;
     case 8000:
         out.put(0, 3);
         break;
@@ -360,14 +368,15 @@ void SdcElement::Type9(
     case 16000:
         out.put(2, 3);
         break;
-    case 24000:
-        out.put(3, 3);
-        break;
     }
     out.put(has_text?1:0, 1);
     out.put(c.enhancement, 1);
     out.put(c.coder_field, 5);
     out.put(0, 1); // rfu
+    if(xhe) {
+        for(size_t i=0; i<c.audio_config.size(); i++)
+            out.put(c.audio_config[i], 8);
+    }
 }
 
 /*

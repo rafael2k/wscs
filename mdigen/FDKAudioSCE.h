@@ -6,7 +6,7 @@
  *
  * Live DRM audio encoder service component, using the DRM object types of the
  * fdk-aac fork (https://github.com/rafael2k/fdk-aac): DRM AAC, HE-AAC (SBR) and
- * HE-AAC v2 (parametric stereo). The DRM audio super frame (frame borders,
+ * HE-AAC v2 (parametric stereo), and xHE-AAC (USAC, audio_coding 3, 48 kHz). The DRM audio super frame (frame borders,
  * higher protected part, CRCs, lower protected part) is built here.
  *
  * source_selector:
@@ -36,6 +36,7 @@
 #define _FDKAUDIOSCE_H
 
 #include <ServiceComponentEncoder.h>
+#include "XheAacEncoder.h"
 #include <alsa/asoundlib.h>
 #include <sndfile.h>
 #include <samplerate.h>
@@ -75,6 +76,9 @@ protected:
     int headerBytes;
     int payloadBytes;   /* bytes for frames, excluding header and CRCs */
     int higherBytes;    /* bytes of each frame in the higher protected part */
+    bool isXhe;
+    XheEncoder* xhe;
+    XHEAACSuperFrameEncoder xheMux;
     std::vector<uint8_t> encOut;
     std::vector<float> resampled;
     size_t resampledPos;

@@ -44,6 +44,7 @@ ServiceComponent::ServiceComponent() :
     audio_sampling_rate(-1),
     crc(-1),hvxc_rate(-1),
     coder_field(-1),
+    audio_config(),
     application_domain(-1),
     data_unit_indicator(-1),
     application_data(),
@@ -74,6 +75,7 @@ ServiceComponent::ServiceComponent(const ServiceComponent& e) :
     crc(e.crc),
     hvxc_rate(e.hvxc_rate),
     coder_field(e.coder_field),
+    audio_config(e.audio_config),
     application_domain(e.application_domain),
     data_unit_indicator(e.data_unit_indicator),
     application_data(e.application_data),
@@ -104,6 +106,7 @@ ServiceComponent& ServiceComponent::operator=(const ServiceComponent& e)
     crc=e.crc;
     hvxc_rate=e.hvxc_rate;
     coder_field=e.coder_field;
+    audio_config=e.audio_config;
     application_domain=e.application_domain;
     data_unit_indicator=e.data_unit_indicator;
     application_data=e.application_data;
@@ -235,7 +238,7 @@ void ServiceComponent::PutParams(xmlTextWriterPtr writer)
 }
 
 const char* ServiceComponent::sAACMode[]= {"mono", "lc stereo", "stereo", "any", NULL};
-const char* ServiceComponent::CoderType[]= {"aac", "celp", "hvxc", "any", NULL};
+const char* ServiceComponent::CoderType[]= {"aac", "celp", "hvxc", "xhe_aac", "any", NULL};
 
 void ServiceComponent::AudioclearConfig()
 {
@@ -247,6 +250,7 @@ void ServiceComponent::AudioclearConfig()
     hvxc_rate=-1;
     crc=-1;
     coder_field=-1;
+    audio_config.clear();
 }
 
 void ServiceComponent::AudioReConfigure(xmlNodePtr config)
@@ -281,6 +285,21 @@ void ServiceComponent::AudioReConfigure(xmlNodePtr config)
             misconfiguration=true;
             cerr << "missing SBR flag" << endl;
         }
+        break;
+    case AUDIO_CODING_XHE_AAC:
+        // the encoder works at 48 kHz, the only rate offered for now
+        if(audio_sampling_rate==-1)
+            audio_sampling_rate=48000;
+        if(audio_sampling_rate!=48000) {
+            misconfiguration=true;
+            cerr << "bad sample rate for xHE-AAC, 48000 needed" << endl;
+        }
+        if(audio_mode!=0 && audio_mode!=2) {
+            misconfiguration=true;
+            cerr << "xHE-AAC audio mode must be 0 (mono) or 2 (stereo)" << endl;
+        }
+        if(coder_field==-1)
+            coder_field=0; // no MPEG surround
         break;
     case AUDIO_CODING_CELP:
         if(audio_sampling_rate!=8000

@@ -24,6 +24,7 @@
 
 #include "drmmux.h"
 #include "PacketSCE.h"
+#include "XheAacEncoder.h"
 #include <iostream>
 using namespace std;
 
@@ -93,6 +94,21 @@ void DrmMux::ReConfigure(const DrmMuxConfig& config, unsigned int initial_reconf
     if(config.misconfiguration)
         return;
     wanted = config;
+    // xHE-AAC: the SDC audio entity carries the static config of the encoder, which depends
+    // on the channels and on the size of the super frame: ask the encoder library for it now,
+    // so that it is known for the SDC of this configuration and of the next one
+    for(size_t i=0; i<wanted.stream.size(); i++) {
+        Stream& st = wanted.stream[i];
+        if(st.stream_type != Stream::audio || st.component.empty())
+            continue;
+        ServiceComponent& c = st.component[0];
+        if(c.audio_coding != ServiceComponent::AUDIO_CODING_XHE_AAC)
+            continue;
+        if(!XheEncoder::StaticConfig(c.audio_mode == 0 ? 1 : 2, c.bytes_per_frame, c.audio_config)) {
+            cerr << "xHE-AAC: can't get the static config for stream " << st.id << endl;
+            return;
+        }
+    }
     cout << "reconfigure requested for robm " << wanted.channel.robustness_mode << endl;
     cout.flush();
     uint8_t num_audio=0, num_data=0;
