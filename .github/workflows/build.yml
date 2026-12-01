@@ -18,18 +18,16 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
+      with:
+        submodules: recursive
 
     - name: Install dependencies (Ubuntu)
       if: matrix.os == 'ubuntu-latest'
       run: |
         sudo apt update
-        sudo apt install -y libasound2-dev libfdk-aac-dev zlib1g-dev libpcap-dev libxml2-dev libpcap-dev libsndfile1-dev
+        sudo apt install -y cmake libasound2-dev zlib1g-dev libpcap-dev libxml2-dev libsndfile1-dev libsamplerate0-dev
     - name: Build
       run: |
-        make
-
-    - name: Upload artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: dream-${{ matrix.os }}
-        path: dream
+        make -j4
+    # no binary artifact: mdigen links fdk-aac statically, whose licence (fdk-aac/NOTICE) is
+    # not GPL compatible for binary distribution

@@ -16,6 +16,7 @@ What is new in this fork, all tested with Dream `main`:
   frame instead of being added to it);
 - on air through Dream's modulator into an sBitx (radiod), locked to the content server's clock
   (below);
+- the fdk-aac fork as a submodule, built by `make` (below);
 - builds with current compilers.
 
 ## Examples
@@ -109,15 +110,22 @@ To check a multiplex without a modulator, write it to a file and decode it with
 
 ## Build
 
-Dependencies (Debian names): `libxml2-dev zlib1g-dev libpcap-dev libsndfile1-dev libsamplerate0-dev
-libasound2-dev`, and the fdk-aac fork <https://github.com/rafael2k/fdk-aac> (libfdk-aac and
-libfdk-xhe-aac). Build the library directories first, then `mdigen`, pointing it at the fork:
+Dependencies (Debian names): `cmake libxml2-dev zlib1g-dev libpcap-dev libsndfile1-dev
+libsamplerate0-dev libasound2-dev`.
 
-    for d in common RSLib sdc sdixml dcp; do make -C $d; done
-    make -C mdigen mdigen \
-        CXXINCS="-I<fork>/include/fdk-aac -I<fork>/include -I/usr/include/libxml2 -I. -I../sdixml -I../dcp -I../common -I../sdc -I../RSLib" \
-        LIBS="-L../common -L../dcp -L../sdixml -L../sdc -L../RSLib -L<fork>/lib -lcommon -ldcp -lsdixml -lsdc -lrs -lstdc++ -lxml2 -lm -lrt -lz -lpcap"
+The fdk-aac fork <https://github.com/rafael2k/fdk-aac> (`master`: the DRM AAC / HE-AAC encoder in
+libfdk-aac, the xHE-AAC encoder in libfdk-xhe-aac) is a git submodule in `fdk-aac/`, the same code
+Dream vendors in `libs/fdk-aac`. Clone with it and build everything:
 
-The Makefile adds `-lasound -lsndfile -lsamplerate -lfdk-xhe-aac -lfdk-aac`; `<fork>/include` is
-needed for `fdk-xhe-aac/xHEAACEnc.h`. With the fork installed under `/usr/local`, plain
-`make -C mdigen mdigen` works.
+    git clone --recurse-submodules https://github.com/rafael2k/wscs.git
+    cd wscs && make -j4
+
+(in an existing clone: `git submodule update --init`). `make` builds fdk-aac static with cmake into
+`fdk-aac-build/prefix`, then the library directories, then `mdigen/mdigen`, linked statically
+against it. To use a fork installed elsewhere instead: `make FDK_PREFIX=/usr/local` (or
+`make -C mdigen mdigen FDK_PREFIX=...` once the library directories are built).
+`git submodule update --remote fdk-aac` moves the submodule to the fork's latest `master`.
+
+Licence: fdk-aac is under the Fraunhofer FDK AAC licence (`fdk-aac/NOTICE`), which is not GPL
+compatible for binary distribution and gives no patent licence. Build `mdigen` for your own use; the
+CI build does not publish the binary.

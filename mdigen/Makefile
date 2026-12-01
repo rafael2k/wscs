@@ -7,9 +7,12 @@ TAR = tar
 OBJ = svn_version.o mdigenerator.o TextEncode.o TextFileSCE.o PacketSCE.o TranslatingTextSCE.o TickerTextSCE.o Ticker.o wirelist.o fac.o StreamMux.o msc.o drmmux.o mdiout.o packetencoder.o CTAudioMemSCE.o PacketStreamMux.o TDMStreamMux.o FileSCE.o MonitoredFile.o JML.o DUFileSCE.o JMLSCE.o DataGroupEncoder.o PacketFileSCE.o XheAacEncoder.o
 
 LIVEOBJ  = FDKAudioSCE.o CTAudioFileSCE.o TimedTextSCE.o TcpDataSCE.o sndfileinput.o oss.o alsa.o udpTextSCE.o MOTSCE.o MotObject.o MOTEncoder.o MotDirectory.o
-LIBS +=  -L../common -L../dcp -L../sdixml -L../sdc -L../RSLib/  -lcommon -ldcp -lsdixml -lsdc -lrs -lstdc++ -lxml2 -lm -lrt -lz -lpcap
+# the fdk-aac fork (DRM AAC / HE-AAC and xHE-AAC encoders): the top-level Makefile builds the
+# fdk-aac submodule and sets FDK_PREFIX to it; otherwise an install under /usr/local is used
+FDK_PREFIX ?= /usr/local
+LIBS +=  -L../common -L../dcp -L../sdixml -L../sdc -L../RSLib/ -L$(FDK_PREFIX)/lib -lcommon -ldcp -lsdixml -lsdc -lrs -lstdc++ -lxml2 -lm -lrt -lz -lpcap
 LIVELIBS =  -lasound -lsndfile -lsamplerate -lfdk-xhe-aac -lfdk-aac
-CXXINCS =  -I/usr/local/include/fdk-aac -I/usr/local/include -I/usr/include/libxml2 -I.
+CXXINCS =  -I$(FDK_PREFIX)/include/fdk-aac -I$(FDK_PREFIX)/include -I/usr/include/libxml2 -I.
 CXXINCS +=  -I../sdixml
 CXXINCS +=  -I../dcp
 CXXINCS +=  -I../common

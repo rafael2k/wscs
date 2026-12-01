@@ -36,10 +36,39 @@ INSTALLDIRS = $(DIRS:%=install-%)
 CLEANDIRS = $(DIRS:%=clean-%)
 TESTDIRS = $(DIRS:%=test-%)
 
+# the fdk-aac fork, a git submodule (git submodule update --init), built static with cmake
+# into fdk-aac-build/prefix. FDK_PREFIX=<dir> uses an installed fork instead.
+FDK_BUILD = $(CURDIR)/fdk-aac-build
+ifeq ($(origin FDK_PREFIX), undefined)
+FDK_PREFIX = $(FDK_BUILD)/prefix
+FDK_STAMP = $(FDK_PREFIX)/lib/libfdk-xhe-aac.a
+else
+FDK_STAMP =
+endif
+export FDK_PREFIX
+
 all: $(BUILDDIRS)
 $(DIRS): $(BUILDDIRS)
 $(BUILDDIRS):
 	$(MAKE) -C $(@:build-%=%)
+
+# test programs: sdixml links libcommon, dcp libsdixml, libcommon and librs; mdigen links
+# all of them and fdk-aac
+build-sdixml: build-common
+build-dcp: build-common build-sdixml build-RSLib
+build-mdigen: build-common build-sdc build-sdixml build-RSLib build-dcp $(FDK_STAMP)
+
+fdk-aac: $(FDK_STAMP)
+$(FDK_BUILD)/prefix/lib/libfdk-xhe-aac.a:
+	@test -f fdk-aac/CMakeLists.txt || { echo "fdk-aac/ is empty: run git submodule update --init"; exit 1; }
+	cmake -S fdk-aac -B $(FDK_BUILD) -DBUILD_SHARED_LIBS=OFF -DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_POSITION_INDEPENDENT_CODE=ON -DFDK_AAC_INSTALL_CMAKE_CONFIG_MODULE=OFF \
+		-DCMAKE_INSTALL_PREFIX=$(FDK_BUILD)/prefix
+	cmake --build $(FDK_BUILD) -j4
+	cmake --install $(FDK_BUILD)
+
+clean-fdk-aac:
+	rm -rf $(FDK_BUILD)
 
 build-utils: build-dev
 
@@ -61,4 +90,4 @@ $(CLEANDIRS):
 .PHONY: subdirs $(INSTALLDIRS)
 .PHONY: subdirs $(TESTDIRS)
 .PHONY: subdirs $(CLEANDIRS)
-.PHONY: all install clean test
+.PHONY: all install clean test fdk-aac clean-fdk-aac

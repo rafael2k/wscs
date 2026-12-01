@@ -50,3 +50,5 @@ sdixml/version.cpp
 processed.xml
 test.xml
 *.mdi
+# the vendored fdk-aac, built by the top-level Makefile
+fdk-aac-build/
