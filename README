@@ -27,11 +27,4 @@
 This is the BBC content server code that was made open source and commited to
 Dream's svn repository.
 
-Build dependencies:
-libpcap-dev
-libfam-dev
-zlib1g-dev
-libxml2-dev
-libpcap-dev
-libsndfile1-dev
-fam
+Build dependencies and use: see README.md.
