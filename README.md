@@ -8,7 +8,9 @@ types of the fdk-aac fork <https://github.com/rafael2k/fdk-aac> (the plain upstr
 DRM encoder). Build the fork and point the Makefile at it (`CXXINCS` and `LIBS`).
 xHE-AAC (USAC, `audio_coding` 3) is supported too, with the fdk-xhe-aac library of the fork.
 
-Examples: `mdigen/services-fdk-example.xml` (HE-AAC) and `mdigen/services-xhe-example.xml` (xHE-AAC).
+Examples: `mdigen/services-fdk-example.xml` (HE-AAC), `mdigen/services-xhe-example.xml` (xHE-AAC) and
+`mdigen/services-two-audio-example.xml` (two xHE-AAC audio services in one 10 kHz mode B channel with
+16-QAM MSC, 291 bytes each; tested on air 2026-11-30 with `dream --mdiin`).
 In the audio component:
 
 - `implementor="fdk"`, `audio_coding` 0 (AAC, HE-AAC) or 3 (xHE-AAC)
