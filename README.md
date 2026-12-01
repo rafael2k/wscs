@@ -127,5 +127,7 @@ against it. To use a fork installed elsewhere instead: `make FDK_PREFIX=/usr/loc
 `git submodule update --remote fdk-aac` moves the submodule to the fork's latest `master`.
 
 Licence: fdk-aac is under the Fraunhofer FDK AAC licence (`fdk-aac/NOTICE`), which is not GPL
-compatible for binary distribution and gives no patent licence. Build `mdigen` for your own use; the
-CI build does not publish the binary.
+compatible for binary distribution and gives no patent licence.
+
+The CI build (GitHub Actions, Ubuntu) keeps the binary as the `mdigen-ubuntu-latest` artifact of
+each run, with fdk-aac's `NOTICE`.
