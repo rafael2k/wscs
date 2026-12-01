@@ -75,8 +75,31 @@
   -->
       <error_protection>eep</error_protection>
       <!--The value of the bytes_per_frame tag represents the total number of bytes in the MSC for this stream, including for audio streams, 4 bytes for text messages if these are active.-->
-      <bytes_per_frame>1048</bytes_per_frame>
+      <bytes_per_frame>776</bytes_per_frame>
       <bytes_better_protected>0</bytes_better_protected>
+    </stream>
+    <!-- the slideshow of the service, in packet mode: 4 packets of 65+3 bytes, 272 bytes per
+         frame (5.4 kbit/s); 776 + 272 = the 1048 bytes of this channel -->
+    <stream id="s1" xsi:type="data_packet_mode">
+      <components>
+        <!-- MOT slideshow, header mode: the JPEG and PNG files in the directory, in turn -->
+        <component id="slideshow" xsi:type="data_packet" implementor="MOT">
+          <private>
+            <directory_mode>0</directory_mode>
+            <always_send_mime_type>0</always_send_mime_type>
+            <use_crc>1</use_crc>
+          </private>
+          <encoder_id>slideshow</encoder_id>
+          <source_selector>slides</source_selector>
+          <application_domain>1</application_domain>
+          <application_data>0002</application_data>
+          <data_unit_indicator>1</data_unit_indicator>
+        </component>
+      </components>
+      <error_protection>eep</error_protection>
+      <bytes_per_frame>272</bytes_per_frame>
+      <bytes_better_protected>0</bytes_better_protected>
+      <packet_length>65</packet_length>
     </stream>
   </streams>
   <services>
@@ -90,6 +113,8 @@
       <language>5</language>
       <language_long>eng</language_long>
       <audio_ref>s0</audio_ref>
+      <!-- programme associated data: the slideshow goes with this audio service -->
+      <data_ref>slideshow</data_ref>
     </service>
   </services>
   <afs/>

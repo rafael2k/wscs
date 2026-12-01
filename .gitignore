@@ -46,3 +46,7 @@ dcp/dcpjoin
 dcp/test
 sdixml/test
 sdixml/version.cpp
+# written by mdigen in the directory it runs in
+processed.xml
+test.xml
+*.mdi
