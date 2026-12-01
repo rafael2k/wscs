@@ -46,14 +46,14 @@ using namespace std;
 MOTEncoder::MOTEncoder(): packet_queue(), in_dir(),
     block_size(0), packet_encoder(), directory(),  dge(), current_object(),
     flags(), in_file(-1),max_queue_depth(100), segment(0), dir_interval(120.0e3),
-    monitored_directories() // ,fc()
+    known_files(), last_scan(0.0), scan_interval(2.0e3)
 {
 }
 
 MOTEncoder::MOTEncoder(const MOTEncoder& o): packet_queue(), in_dir(o.in_dir),
     block_size(o.block_size), packet_encoder(), directory(),  dge(), current_object(),
     flags(o.flags), in_file(-1), max_queue_depth(100), segment(0), dir_interval(30.0e3),
-    monitored_directories() // ,fc()
+    known_files(), last_scan(0.0), scan_interval(2.0e3)
 {
 }
 
@@ -70,10 +70,8 @@ MOTEncoder::~MOTEncoder()
 {
     if(in_file>=0)
     {
-        lockf(in_file, F_ULOCK, 0);
         close(in_file);
     }
-    // FAMClose(&fc);
 }
 
 /* MOTEncoder state:
@@ -97,11 +95,8 @@ void MOTEncoder::ReConfigure(
     map<uint8_t,string>& profile_index
 )
 {
-    // if(FAMCONNECTION_GETFD(&fc)>0)
-    // {
-    //     (void)FAMClose(&fc);
-    // }
-    monitored_directories.clear();
+    known_files.clear();
+    last_scan = 0.0;
     encoder_id = encoder_id_param;
     in_dir = in;
     block_size = block_sizep;
@@ -134,15 +129,6 @@ void MOTEncoder::ReConfigure(
     }
     current_object = directory.objects.end();
     last_sent_dir = 0.0;
-    // if(FAMOpen(&fc)==0) {
-    //     FAMRequest fr;
-    //     if(FAMMonitorDirectory(&fc, in_dir.c_str(), &fr, NULL)==0)
-    //         monitored_directories[fr.reqnum] = "";
-    //     else
-    //         cerr << "can't monitor " << in_dir << endl;
-    // } else {
-    //     cerr << "can't connect to file alteration monitor " << endl;
-    // }
 }
 
 void MOTEncoder::next_packet(vector<uint8_t>& out, size_t max, double stoptime)
@@ -188,9 +174,7 @@ void MOTEncoder::fill(double stoptime)
             }
             MotObject& m = current_object->second;
             string inp = in_dir + "/" + m.file_name;
-            int mode = O_RDWR; // need RW for locking
-            in_file = open(inp.c_str(), mode);
-            lockf(in_file, F_TLOCK, 0);
+            in_file = open(inp.c_str(), O_RDONLY);
             if(flags.directory_mode==false) {
                 codefileheader(m);
             }
@@ -224,7 +208,6 @@ void MOTEncoder::get_one_data_unit(uint16_t transport_id)
     if(r<data.size())
         data.resize(r);
     if(r==0 || r < dg_payload_size) {
-        lockf(in_file, F_ULOCK, 0);
         close(in_file);
         in_file = -1;
         last = true;
@@ -321,97 +304,84 @@ void MOTEncoder::codefileheader(const MotObject & m)
     packet_encoder.makeDataUnit(packet_queue, dg.data());
 }
 
+/* The input directory is scanned again every few seconds (the FAM file alteration monitor
+   which the BBC code used is gone): new files are added to the carousel, changed ones (size or
+   modification time) get a new object version, deleted ones are dropped. Subdirectories are
+   scanned too, their files named by their path below the input directory (for a broadcast
+   website); names starting with a dot are skipped, so a file can be written under a dot name
+   and renamed into place when complete. */
+void MOTEncoder::scan_tree(const string& rel, map<string, FileState>& found) const
+{
+    const string path = rel.empty() ? in_dir : in_dir + "/" + rel;
+    DIR* d = opendir(path.c_str());
+    if(d == NULL)
+        return;
+    for(struct dirent* e = readdir(d); e != NULL; e = readdir(d)) {
+        if(e->d_name[0] == '.')
+            continue;
+        const string name = rel.empty() ? string(e->d_name) : rel + "/" + e->d_name;
+        struct stat st;
+        if(stat((in_dir + "/" + name).c_str(), &st) != 0)
+            continue;
+        if(S_ISDIR(st.st_mode))
+            scan_tree(name, found);
+        else if(S_ISREG(st.st_mode) && st.st_size > 0)
+            found[name] = FileState(st.st_size, st.st_mtime);
+    }
+    closedir(d);
+}
+
 bool MOTEncoder::scan_input_directory()
 {
+    timespec t;
+    clock_getrealtime(&t);
+    const double now_ms = 1000.0*double(t.tv_sec) + double(t.tv_nsec) / 1.0e6;
+    if(now_ms - last_scan < scan_interval)
+        return false;
+    last_scan = now_ms;
+    map<string, FileState> found;
+    scan_tree("", found);
     bool changed = false;
-    while(0) // FAMPending(&fc))
-    {
-        // FAMEvent fe;
-        // FAMNextEvent(&fc, &fe);
-        // FAMRequest fr;
-        // string& dir = monitored_directories[fe.fr.reqnum];
-        // struct stat s;
-        // string f;
-        // if(dir=="")
-        //     f = fe.filename;
-        // else
-        //     f = dir + '/' + fe.filename;
-        // string p = in_dir + '/' + f;
-        /*
-        switch(fe.code)
-        {
-        case FAMDeleted:
-            if(current_object != directory.objects.end() && current_object->first == f)
-            {
-                if(in_file>=0) { // it might have already been closed on a read error
-                    lockf(in_file, F_ULOCK, 0);
+    // deleted or changed files: stop sending the one in progress
+    for(map<string, FileState>::iterator i = known_files.begin(); i != known_files.end(); ) {
+        map<string, FileState>::const_iterator f = found.find(i->first);
+        const bool gone = (f == found.end());
+        const bool modified = !gone && !(f->second == i->second);
+        if(gone || modified) {
+            if(current_object != directory.objects.end() && current_object->first == i->first) {
+                if(in_file >= 0) {
                     close(in_file);
                     in_file = -1;
                 }
-            }
-            {
-                map<int,string>::iterator d=monitored_directories.end();
-                for(map<int,string>::iterator i=monitored_directories.begin(); i!=monitored_directories.end(); i++)
-                    if(i->second == f)
-                        d = i;
-                if(d==monitored_directories.end()) {
-                    directory.delete_file(f);
-                    current_object = directory.objects.end();
-                    //cout << "deleted file " << fe.filename << " in " << dir << endl;
-                } else {
-                    //FAMRequest fr;
-                    //fr.reqnum = d->first;
-                    //cout << "removing directory monitor " << (FAMCancelMonitor(&fc, &fr)?"failed":"OK") << endl;
-                    monitored_directories.erase(d);
-                }
+                current_object = directory.objects.end();
             }
             changed = true;
-            break;
-        case FAMChanged:
-            if(current_object != directory.objects.end() && current_object->first == f)
-            {
-                if(in_file>=0) {
-                    lockf(in_file, F_ULOCK, 0);
-                    close(in_file);
-                    in_file = -1;
-                }
-            }
-            //cout << "changed file " << fe.filename << endl; cout.flush();
-            if (stat(p.c_str(), &s) == 0) {
-                directory.change_file(f, s.st_size);
-            }
-            changed = true;
-            break;
-        case FAMCreated:
-        case FAMExists:
-            if (stat(p.c_str(), &s) == 0) {
-                if (S_ISDIR(s.st_mode)) {
-                    //cout << "new dir " << fe.filename << endl;
-                    if(FAMMonitorDirectory(&fc, p.c_str(), &fr, NULL))
-                        throw "MOTEncoder: can't monitor directory";
-                    monitored_directories[fr.reqnum] = f;
-                } else {
-                    //cout << "new file " << fe.filename << " size " << s.st_size << endl;
-                    directory.add_file(f, s.st_size);
-                }
-            }
-            changed = true;
-            break;
-        case FAMEndExist:
-            cout << "FAM initialised " << fe.filename << endl;
-            break;
-        case FAMAcknowledge:
-            cout << "FAM cancel acknowledged " << fe.filename << endl;
-            break;
-        case FAMStartExecuting:
-        case FAMStopExecuting:
-        case FAMMoved:
-            cout << "unexpected fam event " << fe.code << " '" << fe.filename << "'" << endl;
-            break;
-        default:
-            cout << "unknown fam event " << fe.code << " '" << fe.filename << "'" << endl;
         }
-        */
+        if(gone) {
+            cout << "MOT " << encoder_id << ": deleted " << i->first << endl;
+            directory.delete_file(i->first);
+            known_files.erase(i++);
+        } else {
+            if(modified) {
+                /* a new transport id, not only a new version: a receiver which has the
+                   object complete ignores more segments with the same id (Dream does) */
+                cout << "MOT " << encoder_id << ": changed " << i->first << endl;
+                directory.delete_file(i->first);
+                directory.add_file(i->first, f->second.size);
+                i->second = f->second;
+            }
+            ++i;
+        }
     }
+    for(map<string, FileState>::const_iterator f = found.begin(); f != found.end(); ++f) {
+        if(known_files.count(f->first) == 0) {
+            cout << "MOT " << encoder_id << ": added " << f->first << " (" << f->second.size << " bytes)" << endl;
+            directory.add_file(f->first, f->second.size);
+            known_files[f->first] = f->second;
+            changed = true;
+        }
+    }
+    if(changed)
+        current_object = directory.objects.end();
     return changed;
 }

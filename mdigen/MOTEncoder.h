@@ -29,6 +29,7 @@
 #include <string>
 #include <map>
 #include <queue>
+#include <ctime>
 #include "packetencoder.h"
 #include "MotDirectory.h"
 
@@ -72,6 +73,15 @@ protected:
   void gzip_file(const string& dst, const string& src);
   bool scan_input_directory();
 
+  struct FileState {
+    FileState(): size(0), mtime(0) {}
+    FileState(size_t s, time_t m): size(s), mtime(m) {}
+    bool operator==(const FileState& o) const { return size == o.size && mtime == o.mtime; }
+    size_t size;
+    time_t mtime;
+  };
+  void scan_tree(const string& rel, map<string, FileState>& found) const;
+
   packetqueue packet_queue;
 
   string encoder_id;
@@ -88,10 +98,9 @@ protected:
   int segment;
   double last_sent_dir;
   double dir_interval;
-  map<int,string> monitored_directories;;
-  size_t file_bytes;
-  // FAMConnection fc;
-  // struct DL { DL(const FAMRequest& r, const string&p):fr(r),path(p){} FAMRequest fr; string path;};
+  map<string, FileState> known_files;
+  double last_scan;
+  double scan_interval;
 
 };
 #endif

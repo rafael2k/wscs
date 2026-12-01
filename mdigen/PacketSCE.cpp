@@ -121,7 +121,10 @@ void PacketSCE::NextFrame(vector<uint8_t> &out, size_t max, double)
     if(max<size_t(payload_size)) {
         return;
     }
-    vector<uint8_t> payload;
-    // rely on the encoder to pad to the packet size!
-    packet_encoder.makePacket(out, payload);
+    vector<uint8_t> payload, packet;
+    // rely on the encoder to pad to the packet size! makePacket replaces its output, so
+    // append the packet to the frame (writing into out dropped the packets already in it,
+    // and the mux, waiting for the frame to fill, never returned)
+    packet_encoder.makePacket(packet, payload);
+    out.insert(out.end(), packet.begin(), packet.end());
 }
