@@ -47,6 +47,10 @@ public:
   CTranslatingTextSCE(const CTranslatingTextSCE& e);
   CTranslatingTextSCE& operator=(const CTranslatingTextSCE& e);
   virtual ~CTranslatingTextSCE();
+  // both bases have a ReConfigure, and NextFrame here takes a bytevector: keep the
+  // inherited overloads visible (the text itself goes out through next_message())
+  using ServiceComponentEncoder::NextFrame;
+  using Persist::ReConfigure;
   virtual void ReConfigure(const ServiceComponent&);
   virtual void NextFrame(bytevector& buf, size_t max, double stoptime=0);
   virtual void GetParams(xmlNodePtr n);

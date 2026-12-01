@@ -36,6 +36,7 @@ public:
   virtual ~udpTextSCE();
   udpTextSCE(const udpTextSCE& p);
   udpTextSCE& operator=(const udpTextSCE& e);
+  using CTranslatingTextSCE::ReConfigure;
   virtual void ReConfigure(const ServiceComponent&);
 
 protected:

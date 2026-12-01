@@ -38,6 +38,7 @@ public:
     *reinterpret_cast<CTranslatingTextSCE*>(this) = e;
     return *this;
   }
+  using CTranslatingTextSCE::ReConfigure;
   virtual void ReConfigure(const ServiceComponent&);
 
 protected:

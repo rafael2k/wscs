@@ -43,6 +43,7 @@ public:
   CTickerTextSCE& operator=(const CTickerTextSCE&);
 
   void clearConfig();
+  using CTranslatingTextSCE::ReConfigure;
   virtual void ReConfigure(const ServiceComponent& config);
   virtual string next_message();
 

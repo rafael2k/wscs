@@ -38,6 +38,7 @@ public:
     DcpIn(const DcpIn&);
     DcpIn& operator=(const DcpIn&);
     virtual ~DcpIn();
+    using Persist::ReConfigure; // keep the xmlNodePtr overload visible
     virtual void ReConfigure(const std::string& uri);
     virtual void ReConfigure(std::map<std::string,std::string>& config);
     bool parseUri(std::map<std::string,std::string>& out, const std::string& uri);

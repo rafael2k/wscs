@@ -39,6 +39,7 @@ public:
   CTimedTextSCE(const CTimedTextSCE& e);
   CTimedTextSCE& operator=(const CTimedTextSCE& e);
   virtual ~CTimedTextSCE();
+  using CTranslatingTextSCE::ReConfigure;
   virtual void ReConfigure(const ServiceComponent&);
   virtual string next_message();
 

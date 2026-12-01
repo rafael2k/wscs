@@ -43,6 +43,7 @@ public:
   PftIn();
   virtual ~PftIn();
   virtual void GetParams(xmlNodePtr n){};
+  using Persist::ReConfigure; // keep the xmlNodePtr overload visible
   virtual void ReConfigure(std::map<std::string,std::string>& config);
   virtual void config(std::map<std::string,std::string>& config);
   bool decodePFT(std::vector<uint8_t>& out, const std::vector<uint8_t>& data);

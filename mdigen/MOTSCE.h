@@ -38,6 +38,7 @@ public:
   virtual ~MOTSCE();
 
   virtual void NextFrame(std::vector<uint8_t>& buf, size_t max, double stoptime=0);
+  using Persist::ReConfigure; // keep the xmlNodePtr overload visible
   virtual void ReConfigure(const ServiceComponent&);
   void NextFile();
 
